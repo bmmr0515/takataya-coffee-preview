@@ -1,0 +1,1300 @@
+/* ==========================================================================
+   髙田屋珈琲 紹介枠・特別インタビュー記事ページ専用スタイル
+   現行サイトのカラー (#252127 / #EFEFEF / #DF0313 / #333333) と
+   生成り (#F4EFE6)・深いブラウン・明朝体 (HiraMinProN-W3) を調和させた雑誌特集デザイン
+   ========================================================================== */
+
+:root {
+  --tk-bg: #252127;
+  --tk-surface: #2E2931;
+  --tk-kinari: #F4EFE6;
+  --tk-kinari-ink: #2A231E;
+  --tk-kinari-muted: #5C4E43;
+  --tk-kinari-border: #C5B69C;
+  --tk-footer-bg: #333333;
+  --tk-text: #EFEFEF;
+  --tk-text-muted: #C2BBB4;
+  --tk-text-subtle: #9E9790;
+  --tk-accent-red: #DF0313;
+  --tk-accent-red-deep: #8C1919;
+  --tk-accent-warm: #C5B69C;
+  --tk-border: rgba(239, 239, 239, 0.16);
+  --tk-border-strong: rgba(239, 239, 239, 0.45);
+  --tk-font-serif: 'HiraMinProN-W3', 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'MS PMincho', serif;
+  --tk-font-en: 'Times New Roman', Georgia, serif;
+}
+
+/* ==========================================================================
+   1. トップページ紹介枠：「髙田屋珈琲 誕生秘話」 (商品紹介の直前)
+   ========================================================================== */
+
+.origin-intro-section {
+  background-color: var(--tk-bg);
+  color: var(--tk-text);
+  font-family: var(--tk-font-serif);
+  width: 100%;
+  position: relative;
+  border-top: 1px solid rgba(239, 239, 239, 0.08);
+  border-bottom: 1px solid rgba(239, 239, 239, 0.08);
+}
+
+.origin-intro-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 96px 40px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 64px;
+}
+
+.origin-intro-media {
+  flex: 0 0 44%;
+  max-width: 440px;
+  overflow: hidden;
+  background-color: #1D1A1F;
+}
+
+.origin-intro-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.origin-intro-media a:hover img {
+  transform: scale(1.02);
+}
+
+.origin-intro-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+
+.origin-intro-eyebrow {
+  font-family: var(--tk-font-en);
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: var(--tk-accent-warm);
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+.origin-intro-heading {
+  font-family: var(--tk-font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--tk-text);
+  margin-bottom: 16px;
+}
+
+.origin-intro-catch {
+  font-family: var(--tk-font-serif);
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: var(--tk-accent-warm);
+  margin-bottom: 18px;
+  letter-spacing: 0.04em;
+}
+
+.origin-intro-text {
+  font-family: var(--tk-font-serif);
+  font-size: 15.5px;
+  line-height: 2.0;
+  color: var(--tk-text);
+  margin-bottom: 32px;
+  letter-spacing: 0.03em;
+}
+
+.origin-intro-action {
+  display: flex;
+  align-items: center;
+}
+
+.tk-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 13px 40px;
+  border: 1px solid var(--tk-border-strong);
+  border-radius: 9999px;
+  color: var(--tk-text);
+  font-family: var(--tk-font-serif);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  background-color: transparent;
+  transition: opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.tk-pill-btn:hover {
+  opacity: 0.78;
+  border-color: var(--tk-text);
+  background-color: rgba(239, 239, 239, 0.05);
+}
+
+.tk-pill-btn-arrow {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--tk-accent-red);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tk-pill-btn-arrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--tk-accent-red);
+  border-right: 1px solid var(--tk-accent-red);
+  transform: rotate(45deg);
+}
+
+.tk-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  min-width: 260px;
+  padding: 14px 40px;
+  background-color: var(--tk-accent-red-deep);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: var(--tk-font-serif);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+  white-space: nowrap;
+}
+
+.tk-primary-btn:hover {
+  opacity: 0.8;
+}
+
+@media screen and (max-width: 960px) {
+  .origin-intro-inner {
+    padding: 72px 32px;
+    gap: 40px;
+  }
+  .origin-intro-heading {
+    font-size: 28px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .origin-intro-inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 56px 24px 64px;
+    gap: 26px;
+    max-width: 520px;
+  }
+  .origin-intro-media {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+  .origin-intro-body {
+    text-align: left;
+  }
+  .origin-intro-eyebrow {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  .origin-intro-heading {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  .origin-intro-catch {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .origin-intro-text {
+    font-size: 15px;
+    line-height: 1.95;
+    margin-bottom: 26px;
+  }
+  .origin-intro-action {
+    justify-content: center;
+  }
+  .tk-pill-btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 13px 20px;
+    font-size: 14.5px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .origin-intro-inner {
+    padding: 48px 16px 56px;
+  }
+  .origin-intro-heading {
+    font-size: 22px;
+  }
+  .tk-pill-btn {
+    font-size: 13.5px;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+}
+
+/* ==========================================================================
+   2. 共通ヘッダー・フッター (トップページと同一デザイン・比率)
+   ========================================================================== */
+
+.site-header {
+  width: 100%;
+  background-color: var(--tk-bg);
+  border-bottom: 1px solid rgba(239, 239, 239, 0.08);
+  position: relative;
+  z-index: 100;
+}
+
+.site-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 36px 42px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-header-logo {
+  display: block;
+  width: 123px;
+  flex-shrink: 0;
+}
+
+.site-header-logo img {
+  width: 100%;
+  height: auto;
+}
+
+.site-header-right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-top: 2px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-nav a {
+  font-family: var(--tk-font-en);
+  font-size: 17.29px;
+  color: #ECECEC;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.site-header-shop {
+  display: block;
+  width: 199px;
+  flex-shrink: 0;
+}
+
+.site-header-shop img {
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (max-width: 1024px) {
+  .site-header-inner {
+    padding: 20px 24px;
+    gap: 16px;
+  }
+  .site-header-logo {
+    width: 84px;
+  }
+  .site-header-right {
+    gap: 18px;
+  }
+  .site-nav {
+    gap: 16px;
+  }
+  .site-nav a {
+    font-size: 15px;
+  }
+  .site-header-shop {
+    width: 160px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .site-header-inner {
+    padding: 18px 74px 16px 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .site-header-logo {
+    width: 72px;
+  }
+  .site-nav {
+    display: none;
+  }
+  .site-header-right {
+    gap: 0;
+    padding-top: 0;
+  }
+  .site-header-shop {
+    width: 156px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .site-header-inner {
+    padding: 16px 68px 14px 14px;
+  }
+  .site-header-logo {
+    width: 60px;
+  }
+  .site-header-shop {
+    width: 130px;
+  }
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--tk-footer-bg);
+  color: var(--tk-text);
+  width: 100%;
+  padding: 64px 40px 44px;
+}
+
+.site-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.site-footer-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 48px;
+}
+
+.site-footer-company {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 210px;
+}
+
+.site-footer-tk-logo {
+  width: 120px;
+  margin-bottom: 6px;
+}
+
+.site-footer-company-name {
+  font-family: Arial, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--tk-text);
+}
+
+.site-footer-company-url {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #3FB1EF;
+  text-decoration: underline;
+  width: fit-content;
+}
+
+.site-footer-address {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--tk-text);
+}
+
+.site-footer-brand {
+  width: 116px;
+  flex-shrink: 0;
+}
+
+.site-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, auto));
+  gap: 18px 44px;
+  font-family: var(--tk-font-en), var(--tk-font-serif);
+  font-size: 13.5px;
+  color: var(--tk-text-subtle);
+}
+
+.site-footer-social {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.site-footer-social a {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.site-footer-social img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.site-footer-copy {
+  text-align: center;
+  font-family: var(--tk-font-en);
+  font-size: 13px;
+  color: var(--tk-text-subtle);
+}
+
+@media screen and (max-width: 768px) {
+  .site-footer {
+    padding: 44px 20px 36px;
+  }
+  .site-footer-main {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 32px;
+    padding-bottom: 32px;
+  }
+  .site-footer-company {
+    width: 100%;
+    max-width: 360px;
+    border: 1px solid rgba(239, 239, 239, 0.22);
+    padding: 20px 18px;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 18px;
+  }
+  .site-footer-tk-logo {
+    width: 84px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  .site-footer-company-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .site-footer-brand {
+    width: 96px;
+  }
+  .site-footer-nav {
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 14px 20px;
+    font-size: 12px;
+  }
+  .site-footer-social {
+    flex-direction: row;
+    gap: 24px;
+  }
+  .site-footer-copy {
+    font-size: 11.5px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .site-footer-company {
+    flex-direction: column;
+    text-align: center;
+  }
+  .site-footer-company-url {
+    margin: 0 auto;
+  }
+  .site-footer-nav {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+/* ==========================================================================
+   3. 特別インタビュー記事ページ (/origin/)
+   ========================================================================== */
+
+.origin-page-main {
+  background-color: var(--tk-bg);
+  color: var(--tk-text);
+  font-family: var(--tk-font-serif);
+  padding-bottom: 112px;
+}
+
+/* Breadcrumb */
+.origin-breadcrumb {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 24px 0;
+  font-size: 12.5px;
+  color: var(--tk-text-subtle);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.origin-breadcrumb a {
+  color: var(--tk-text-subtle);
+}
+
+.origin-breadcrumb-sep {
+  opacity: 0.5;
+}
+
+/* Magazine Cover Title Header */
+.origin-hero {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+  text-align: center;
+}
+
+.origin-hero-eyebrow {
+  font-family: var(--tk-font-en);
+  font-size: 12.5px;
+  letter-spacing: 0.3em;
+  color: var(--tk-accent-warm);
+  margin-bottom: 22px;
+}
+
+.origin-hero-catch {
+  font-family: var(--tk-font-serif);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  line-height: 1.7;
+  color: var(--tk-text-muted);
+  margin-bottom: 14px;
+}
+
+.origin-hero-title {
+  font-family: var(--tk-font-serif);
+  font-size: 42px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.origin-hero-subtitle {
+  font-family: var(--tk-font-serif);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.75;
+  color: var(--tk-accent-warm);
+  margin-bottom: 28px;
+}
+
+.origin-hero-divider {
+  width: 100%;
+  max-width: 560px;
+  height: 1px;
+  margin: 0 auto 22px;
+  background: linear-gradient(90deg, transparent, rgba(197, 182, 156, 0.55), transparent);
+}
+
+.origin-hero-credit {
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+  color: var(--tk-text-muted);
+  margin-bottom: 44px;
+}
+
+.origin-hero-figure {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.origin-hero-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+  background-color: #1D1A1F;
+}
+
+/* Main 1-column article width (760px for comfortable adult reading) */
+.origin-article-column {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Lead Box (生成り背景・深いブラウン文字) */
+.origin-lead-box {
+  margin-top: 52px;
+  padding: 36px 40px;
+  background-color: var(--tk-kinari);
+  color: var(--tk-kinari-ink);
+  border-top: 3px solid #6E5846;
+  border-bottom: 1px solid var(--tk-kinari-border);
+}
+
+.origin-lead-box p {
+  font-size: 16.5px;
+  line-height: 2.05;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.35em;
+}
+
+.origin-lead-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Table of Contents */
+.origin-toc {
+  margin-top: 48px;
+  padding: 28px 32px;
+  border: 1px solid rgba(197, 182, 156, 0.25);
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.origin-toc-heading {
+  font-family: var(--tk-font-en), var(--tk-font-serif);
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: var(--tk-accent-warm);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(239, 239, 239, 0.12);
+}
+
+.origin-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.origin-toc-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--tk-text);
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.origin-toc-list a:hover {
+  opacity: 0.85;
+  border-bottom-color: rgba(197, 182, 156, 0.45);
+}
+
+.origin-toc-label {
+  flex: 0 0 74px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--tk-accent-warm);
+}
+
+/* Chapters */
+.origin-chapter {
+  padding-top: 76px;
+  scroll-margin-top: 28px;
+}
+
+.origin-chapter-header {
+  margin-bottom: 36px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(197, 182, 156, 0.45);
+}
+
+.origin-chapter-label {
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--tk-accent-warm);
+  margin-bottom: 8px;
+}
+
+.origin-chapter-title {
+  font-family: var(--tk-font-serif);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+/* Magazine Long-Interview Dialogue (NO chat bubbles) */
+.dialogue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.dialogue-item {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 0 20px;
+  align-items: start;
+}
+
+.dialogue-speaker {
+  font-family: var(--tk-font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 2.05;
+  padding-top: 1px;
+  white-space: nowrap;
+}
+
+.dialogue-item--moriyasu .dialogue-speaker {
+  color: var(--tk-accent-warm);
+}
+
+.dialogue-item--takata .dialogue-speaker {
+  color: #ffffff;
+  position: relative;
+  padding-left: 10px;
+}
+
+.dialogue-item--takata .dialogue-speaker::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 2px;
+  height: 1em;
+  background-color: var(--tk-accent-red);
+}
+
+.dialogue-body {
+  min-width: 0;
+}
+
+.dialogue-item--moriyasu .dialogue-body p {
+  font-size: 16.5px;
+  line-height: 2.0;
+  letter-spacing: 0.03em;
+  color: #DFD7CD;
+  margin-bottom: 0.9em;
+}
+
+.dialogue-item--takata .dialogue-body p {
+  font-size: 17px;
+  line-height: 2.05;
+  letter-spacing: 0.03em;
+  color: var(--tk-text);
+  margin-bottom: 1.35em;
+}
+
+.dialogue-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Chapter 2 Special Editorial Highlights */
+.scene-marker {
+  margin: 44px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.scene-marker-text {
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  color: var(--tk-accent-warm);
+  white-space: nowrap;
+}
+
+.scene-marker-line {
+  height: 1px;
+  flex: 1 1 auto;
+  background-color: rgba(197, 182, 156, 0.25);
+}
+
+/* Editorial Pull-Quote for Iconic Words (e.g. Takakura Ken's "オーガニック") */
+.origin-pullquote {
+  margin: 26px 0 28px;
+  padding: 26px 30px;
+  background-color: rgba(244, 239, 230, 0.045);
+  border-left: 3px solid var(--tk-accent-warm);
+  border-top: 1px solid rgba(197, 182, 156, 0.16);
+  border-bottom: 1px solid rgba(197, 182, 156, 0.16);
+}
+
+.origin-pullquote p {
+  font-size: 19px !important;
+  line-height: 1.95 !important;
+  letter-spacing: 0.05em !important;
+  color: #ffffff !important;
+  margin-bottom: 0 !important;
+}
+
+.origin-pullquote--spotlight {
+  background-color: rgba(244, 239, 230, 0.06);
+  border-left-color: var(--tk-accent-red);
+}
+
+.origin-pullquote-note {
+  margin-top: 10px !important;
+  font-size: 12.5px !important;
+  line-height: 1.6 !important;
+  color: var(--tk-text-muted) !important;
+  letter-spacing: 0.06em !important;
+}
+
+/* Kudo Blend 3:2:1 Feature Box */
+.kudo-blend-box {
+  margin: 40px 0 36px;
+  padding: 30px 34px;
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(197, 182, 156, 0.28);
+  border-top: 2px solid var(--tk-accent-warm);
+}
+
+.kudo-blend-eyebrow {
+  font-family: var(--tk-font-en);
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  color: var(--tk-accent-warm);
+  margin-bottom: 8px;
+}
+
+.kudo-blend-title {
+  font-family: var(--tk-font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.kudo-blend-desc {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--tk-text-muted);
+  margin-bottom: 22px;
+}
+
+.kudo-ratio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kudo-ratio-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 44px;
+  align-items: center;
+  gap: 14px;
+}
+
+.kudo-ratio-name {
+  font-size: 15px;
+  color: var(--tk-text);
+  letter-spacing: 0.04em;
+}
+
+.kudo-ratio-track {
+  height: 8px;
+  background-color: rgba(239, 239, 239, 0.1);
+  overflow: hidden;
+}
+
+.kudo-ratio-fill {
+  height: 100%;
+  background-color: var(--tk-accent-warm);
+}
+
+.kudo-ratio-fill--3 { width: 100%; }
+.kudo-ratio-fill--2 { width: 66.66%; opacity: 0.82; }
+.kudo-ratio-fill--1 { width: 33.33%; opacity: 0.65; }
+
+.kudo-ratio-num {
+  font-family: var(--tk-font-en);
+  font-size: 18px;
+  color: var(--tk-accent-warm);
+  text-align: right;
+}
+
+.kudo-blend-footnote {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--tk-text-subtle);
+}
+
+/* BLACK RAIN CREW Archive Slot (Chapter 2, narrower than body text) */
+.origin-archive-figure {
+  max-width: 400px;
+  margin: 44px auto 12px;
+  text-align: center;
+}
+
+.origin-archive-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #2B2023;
+  border: 1px solid rgba(197, 182, 156, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 14px;
+}
+
+.origin-archive-badge {
+  font-family: var(--tk-font-en);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: #EFEFEF;
+  background-color: rgba(140, 25, 25, 0.85);
+  padding: 6px 16px;
+}
+
+.origin-archive-placeholder-note {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--tk-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.origin-archive-caption {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--tk-text-muted);
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+/* Editor's Postscript (編集後記：生成り背景の独立した読みもの) */
+.origin-postscript {
+  margin-top: 76px;
+  padding: 40px 44px;
+  background-color: var(--tk-kinari);
+  color: var(--tk-kinari-ink);
+  border-top: 3px solid #6E5846;
+  border-bottom: 1px solid var(--tk-kinari-border);
+  scroll-margin-top: 28px;
+}
+
+.origin-postscript-title {
+  font-family: var(--tk-font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: #231C18;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(92, 78, 67, 0.25);
+}
+
+.origin-postscript p {
+  font-size: 16px;
+  line-height: 2.05;
+  letter-spacing: 0.03em;
+  color: var(--tk-kinari-ink);
+  margin-bottom: 1.35em;
+}
+
+.origin-postscript-sign {
+  margin-top: 24px;
+  margin-bottom: 24px !important;
+  text-align: right;
+  font-size: 15px !important;
+  color: var(--tk-kinari-muted) !important;
+}
+
+.origin-postscript-teaser {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(92, 78, 67, 0.3);
+  font-size: 15px !important;
+  line-height: 1.95 !important;
+  color: var(--tk-kinari-muted) !important;
+}
+
+/* Article Closing Product CTA (商品購入への自然な導線) */
+.origin-product-cta {
+  margin-top: 76px;
+  padding: 48px 40px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid rgba(197, 182, 156, 0.35);
+  border-bottom: 1px solid rgba(197, 182, 156, 0.35);
+}
+
+.origin-product-cta-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+}
+
+.origin-product-cta-media {
+  flex: 0 0 42%;
+  max-width: 300px;
+  overflow: hidden;
+  background-color: #1D1A1F;
+}
+
+.origin-product-cta-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.origin-product-cta-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.origin-product-cta-eyebrow {
+  font-family: var(--tk-font-en);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--tk-accent-warm);
+  margin-bottom: 12px;
+}
+
+.origin-product-cta-text {
+  font-size: 16px;
+  line-height: 2.05;
+  letter-spacing: 0.04em;
+  color: var(--tk-text);
+  margin-bottom: 28px;
+}
+
+.origin-product-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.origin-back-link {
+  font-size: 14px;
+  color: var(--tk-text-muted);
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(194, 187, 180, 0.4);
+  padding-bottom: 3px;
+}
+
+/* ==========================================================================
+   4. レスポンシブ調整 (スマートフォン 320px〜768px 読みやすさ最適化)
+   ========================================================================== */
+
+@media screen and (max-width: 768px) {
+  .origin-page-main {
+    padding-bottom: 76px;
+  }
+  .origin-breadcrumb {
+    padding: 20px 20px 0;
+    font-size: 12px;
+  }
+  .origin-hero {
+    padding: 32px 20px 0;
+  }
+  .origin-hero-eyebrow {
+    font-size: 11.5px;
+    margin-bottom: 16px;
+  }
+  .origin-hero-catch {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .origin-hero-title {
+    font-size: 28px;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+  .origin-hero-subtitle {
+    font-size: 16px;
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+  .origin-hero-credit {
+    font-size: 13px;
+    margin-bottom: 30px;
+  }
+  .origin-hero-figure img {
+    aspect-ratio: 4 / 3;
+  }
+  .origin-article-column {
+    padding: 0 20px;
+  }
+  .origin-lead-box {
+    margin-top: 36px;
+    padding: 26px 22px;
+  }
+  .origin-lead-box p {
+    font-size: 16px;
+    line-height: 1.98;
+  }
+  .origin-toc {
+    margin-top: 32px;
+    padding: 22px 20px;
+  }
+  .origin-toc-list a {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 15px;
+    padding: 6px 0;
+  }
+  .origin-toc-label {
+    flex: none;
+    font-size: 12px;
+  }
+  .origin-chapter {
+    padding-top: 56px;
+  }
+  .origin-chapter-header {
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+  }
+  .origin-chapter-title {
+    font-size: 21px;
+    line-height: 1.5;
+  }
+  .dialogue-list {
+    gap: 28px;
+  }
+  .dialogue-item {
+    grid-template-columns: 1fr;
+    gap: 6px 0;
+  }
+  .dialogue-speaker {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .dialogue-item--takata .dialogue-speaker::before {
+    top: 0.25em;
+  }
+  .dialogue-item--moriyasu .dialogue-body p {
+    font-size: 16px;
+    line-height: 1.95;
+  }
+  .dialogue-item--takata .dialogue-body p {
+    font-size: 16px;
+    line-height: 1.98;
+  }
+  .origin-pullquote {
+    margin: 22px 0;
+    padding: 20px 18px;
+  }
+  .origin-pullquote p {
+    font-size: 17px !important;
+    line-height: 1.88 !important;
+  }
+  .kudo-blend-box {
+    margin: 32px 0;
+    padding: 24px 20px;
+  }
+  .kudo-blend-title {
+    font-size: 18px;
+  }
+  .kudo-ratio-row {
+    grid-template-columns: 124px 1fr 30px;
+    gap: 10px;
+  }
+  .kudo-ratio-name {
+    font-size: 14px;
+  }
+  .origin-archive-figure {
+    max-width: 86%;
+    margin: 36px auto 8px;
+  }
+  .origin-postscript {
+    margin-top: 56px;
+    padding: 28px 22px;
+  }
+  .origin-postscript-title {
+    font-size: 17px;
+  }
+  .origin-postscript p {
+    font-size: 16px;
+    line-height: 1.98;
+  }
+  .origin-product-cta {
+    margin-top: 56px;
+    padding: 32px 20px;
+  }
+  .origin-product-cta-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+  .origin-product-cta-media {
+    flex: none;
+    max-width: 100%;
+  }
+  .origin-product-cta-media img {
+    aspect-ratio: 4 / 3;
+  }
+  .origin-product-cta-text {
+    font-size: 15.5px;
+    line-height: 1.95;
+    margin-bottom: 24px;
+  }
+  .origin-product-cta-actions {
+    align-items: center;
+  }
+  .tk-primary-btn {
+    width: 100%;
+    max-width: 320px;
+    min-width: 0;
+    padding: 14px 20px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .origin-breadcrumb,
+  .origin-hero,
+  .origin-article-column {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .origin-hero-title {
+    font-size: 24px;
+  }
+  .origin-chapter-title {
+    font-size: 19px;
+  }
+  .kudo-ratio-row {
+    grid-template-columns: 112px 1fr 24px;
+    gap: 8px;
+  }
+  .kudo-ratio-name {
+    font-size: 13px;
+  }
+  .origin-archive-figure {
+    max-width: 100%;
+  }
+}

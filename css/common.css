@@ -1,0 +1,200 @@
+/* ==========================================================================
+   髙田屋珈琲 共通スタイルシート (現行サイト完全再現ベース)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: #e5e7eb;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  font-family: 'HiraMinProN-W3', 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'MS PMincho', serif;
+  background-color: #252127;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #252127;
+  color: #EFEFEF;
+  overflow-x: hidden;
+}
+
+p, h1, h2, h3, h4, figure, blockquote {
+  margin: 0;
+}
+
+img, svg, video {
+  display: block;
+  vertical-align: middle;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+  transition: opacity 0.2s ease;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+/* Tailwind utility equivalents used by Slideflow markup */
+.p-0 { padding: 0; }
+.p-8 { padding: 2rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.max-w-none { max-width: none; }
+.max-w-full { max-width: 100%; }
+.break-all { word-break: break-all; }
+.cursor-pointer { cursor: pointer; }
+
+/* Slideflow section structure & scroll reveal */
+#exWrapper,
+.ex-wrapper {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+section.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s, visibility 1s, transform 1s;
+  transform: translateY(0);
+}
+
+section.hide {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s, visibility 1s, transform 1s;
+  transform: translateY(100px);
+}
+
+.contentWrapper {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.divHoverEffect:hover {
+  opacity: 0.7 !important;
+}
+
+/* PC / SP view switching */
+.pc-view {
+  display: block;
+}
+
+.sp-view {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .pc-view {
+    display: none;
+  }
+  .sp-view {
+    display: block;
+  }
+}
+
+/* Mobile Hamburger Menu (exact replica of existing SP menu) */
+.menu-show {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  z-index: 2101;
+  border: none;
+  padding: 0;
+}
+
+.menu-show:hover {
+  transition: opacity 0.1s;
+  opacity: 0.9;
+}
+
+.menu-icon-show,
+.menu-icon-hide {
+  transition: opacity 0s, transform 0.3s;
+  transform-origin: center center;
+}
+
+.menu-icon-hide {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+.menu-icon-state-hide .menu-icon-show {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.2);
+}
+
+.menu-icon-state-hide .menu-icon-hide {
+  opacity: 1;
+  transform: rotate(0);
+}
+
+.js-menu-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2100;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 130px 20px 40px;
+}
+
+.js-menu-content.is-open {
+  display: flex;
+  animation: fadeInMenu 0.15s ease-out forwards;
+}
+
+@keyframes fadeInMenu {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.js-menu-content nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+  font-size: 24px;
+  color: #ffffff;
+  max-width: calc(100% - 20px);
+  font-family: 'HiraMinProN-W3', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+}
